@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — Gita Simulations</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .admin { padding: 1.5rem var(--edge) 4rem; }
+  .tabs { display: flex; gap: .4rem; border-bottom: 1px solid var(--grid); margin-bottom: 1.8rem; flex-wrap: wrap; }
+  .tabs button {
+    background: none; border: 1px solid transparent; border-bottom: none; color: var(--ink-dim);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    padding: .65rem 1rem; cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { color: var(--phosphor); border-color: var(--grid); background: var(--deck); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+  .stat { border: 1px solid var(--grid); background: var(--deck); padding: 1rem; }
+  .stat .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-dim); }
+  .stat .v { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--phosphor); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+  th { font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); }
+  .row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .btn.sm { padding: .35rem .7rem; font-size: .72rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  dialog {
+    width: min(900px, 94vw); background: var(--void); color: var(--ink);
+    border: 1px solid var(--beam); padding: 1.6rem;
+  }
+  dialog::backdrop { background: rgba(2, 5, 10, .82); }
+  .bar { height: 4px; background: var(--grid); margin-top: .6rem; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--phosphor); transition: width .2s; }
+  .login-wrap { max-width: 420px; margin: 14vh auto; }
+  .checklist { list-style: none; padding: 0; margin: .6rem 0 1.2rem; display: grid; gap: .35rem; font-size: .85rem; }
+  .checklist li { display: flex; gap: .5rem; align-items: flex-start; }
+  .checklist .mk { font-family: var(--mono); font-size: .8rem; line-height: 1.5; }
+  .checklist .yes { color: var(--phosphor); }
+  .checklist .no { color: var(--beam-soft); }
+  .checklist .opt { color: var(--ink-dim); }
+  #toast {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 90; display: grid; gap: .5rem; max-width: 380px;
+  }
+</style>
+</head>
+<body data-page="admin">
+
+<div class="console-bar">
+  <span class="tag"><i class="dot"></i>Painel</span>
+  <span class="hide-sm">Gita Simulations</span>
+  <span class="spacer"></span>
+  <span class="hide-sm" data-build>BUILD 3</span>
+  <span class="clock hide-sm"></span>
+  <button type="button" class="bar-btn" id="sound-toggle" aria-pressed="false">♪ OFF</button>
+  <button type="button" class="bar-btn" id="logout">Sair</button>
+</div>
+
+<main>
+  <!-- ---------- login ---------- -->
+  <section id="login-view" class="admin" hidden>
+    <div class="login-wrap panel">
+      <div id="setup-report"></div>
+      <h4>Entrar no painel</h4>
+      <label class="field"><span>E-mail</span><input type="email" id="login-email" autocomplete="username"></label>
+      <label class="field"><span>Senha</span><input type="password" id="login-pass" autocomplete="current-password"></label>
+      <button class="btn primary" id="login-btn" style="width:100%;justify-content:center">Entrar</button>
+      <p id="login-msg" style="font-size:.85rem;color:var(--ink-dim);margin-top:1rem"></p>
+      <details style="margin-top:1.4rem">
+        <summary style="cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim)">Primeiro acesso</summary>
+        <p style="font-size:.85rem;color:var(--ink-dim)">Use o token de instalação (ADMIN_BOOTSTRAP_TOKEN) uma única vez para criar o administrador.</p>
+        <label class="field"><span>Token de instalação</span><input type="password" id="boot-token"></label>
+        <label class="field"><span>Senha nova (mínimo 12 caracteres)</span><input type="password" id="boot-pass"></label>
+        <button class="btn" id="boot-btn">Criar administrador</button>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------- painel ---------- -->
+  <section id="app-view" class="admin" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="products" aria-selected="true">Programas</button>
+      <button role="tab" data-tab="orders" aria-selected="false">Pedidos</button>
+      <button role="tab" data-tab="settings" aria-selected="false">Ajustes do site</button>
+      <button role="tab" data-tab="account" aria-selected="false">Minha conta</button>
+    </div>
+
+    <div id="tab-products">
+      <div class="section-head">
+        <h2>Programas</h2>
+        <span class="meta"><button class="btn go sm" id="new-product">Novo programa</button></span>
+      </div>
+      <table><thead><tr>
+        <th>Nome</th><th>Tipo</th><th>Situação</th><th>Preço</th><th>Arquivo</th><th>Downloads</th><th></th>
+      </tr></thead><tbody id="products-body"></tbody></table>
+    </div>
+
+    <div id="tab-orders" hidden>
+      <div class="section-head"><h2>Pedidos</h2></div>
+      <table><thead><tr>
+        <th>Data</th><th>Pedido</th><th>Programa</th><th>E-mail</th><th>Valor</th><th>Situação</th>
+      </tr></thead><tbody id="orders-body"></tbody></table>
+    </div>
+
+    <div id="tab-settings" hidden>
+      <div class="section-head"><h2>Ajustes do site</h2><span class="meta"><button class="btn sm primary" id="save-settings">Salvar ajustes</button></span></div>
+      <div id="settings-form" class="two"></div>
+    </div>
+
+    <div id="tab-account" hidden>
+      <div class="section-head"><h2>Minha conta</h2></div>
+      <div class="panel" style="max-width:460px">
+        <label class="field"><span>Senha atual</span><input type="password" id="pw-cur"></label>
+        <label class="field"><span>Senha nova (mínimo 12 caracteres)</span><input type="password" id="pw-new"></label>
+        <button class="btn primary" id="pw-btn">Alterar senha</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ---------- editor ---------- -->
+<dialog id="editor">
+  <div class="section-head"><h2 id="editor-title">Programa</h2><span class="meta" id="editor-id"></span></div>
+
+  <div class="three">
+    <label class="field"><span>Endereço (slug)</span><input id="f-slug"></label>
+    <label class="field"><span>Código</span><input id="f-code" placeholder="GS-CFD-01"></label>
+    <label class="field"><span>Versão</span><input id="f-version" placeholder="1.0.0"></label>
+    <label class="field"><span>Tipo</span><select id="f-kind"><option value="paid">Pago</option><option value="free">Gratuito</option></select></label>
+    <label class="field"><span>Situação</span><select id="f-status"><option value="draft">Rascunho</option><option value="published">Publicado</option></select></label>
+    <label class="field"><span>Categoria</span><select id="f-category"></select></label>
+    <label class="field"><span>Ordem</span><input id="f-sort" type="number" value="0"></label>
+    <label class="field"><span>Preço em reais (R$)</span><input id="f-price-brl" type="number" step="0.01" min="0"></label>
+    <label class="field"><span>Preço em dólares (US$)</span><input id="f-price-usd" type="number" step="0.01" min="0" placeholder="automático"></label>
+    <label class="field"><span>Plataforma</span><input id="f-platform" placeholder="Linux x86_64"></label>
+  </div>
+  <label class="field"><span>Licença</span><input id="f-license"></label>
+
+  <div class="panel" style="margin:1.2rem 0">
+    <h4>Pacote .tar.gz</h4>
+    <input type="file" id="f-file" accept=".gz,.tgz,application/gzip">
+    <div class="bar"><i id="upl-bar"></i></div>
+    <p id="file-info" class="hash" style="margin-top:.7rem"></p>
+    <div class="row-actions">
+      <button class="btn sm" id="btn-upload">Enviar arquivo</button>
+      <button class="btn go sm" id="btn-analyze">Ler pacote e escrever a descrição</button>
+    </div>
+    <p style="font-size:.8rem;color:var(--ink-dim);margin-top:.7rem">
+      A leitura abre o .tar.gz, procura README e arquivos principais e preenche nome, resumo e recursos nos três idiomas. Você revisa antes de publicar.
+    </p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-lang="pt" aria-selected="true">Português</button>
+    <button role="tab" data-lang="en" aria-selected="false">English</button>
+    <button role="tab" data-lang="zh" aria-selected="false">中文</button>
+  </div>
+  <div id="lang-forms"></div>
+
+  <div class="row-actions" style="margin-top:1.5rem;justify-content:flex-end">
+    <button class="btn sm" id="editor-close">Fechar</button>
+    <button class="btn primary sm" id="editor-save">Salvar programa</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+<script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

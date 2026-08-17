@@ -1,0 +1,48 @@
+name = "gita-simulations"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ---- Site estático (frontend) ----
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# ---- Banco de dados (catálogo, pedidos, downloads, ajustes) ----
+# Sem "database_id" de propósito: assim a Cloudflare cria o banco sozinha
+# na primeira publicação, tanto pelo painel quanto pelo terminal.
+[[d1_databases]]
+binding = "DB"
+database_name = "gita-db"
+migrations_dir = "migrations"
+
+# ---- Armazenamento dos .tar.gz ----
+# Criado automaticamente também, se ainda não existir.
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "gita-packages"
+
+# ---- Variáveis públicas (não secretas) ----
+[vars]
+SITE_NAME = "Gita Simulations"
+SITE_VERSION = "3"
+SITE_URL = "https://gitasimulations.com"
+CONTACT_EMAIL = "gitasimulations@gmail.com"
+PAYMENT_PROVIDER = "stripe"          # "stripe" ou "mercadopago"
+DEFAULT_CURRENCY = "BRL"
+ANTHROPIC_MODEL = "claude-sonnet-5"  # usado para resumir o .tar.gz
+MAX_ANALYZE_MB = "30"                # acima disso o resumo automático é pulado
+
+# ---- SEGREDOS ----
+# Nunca ficam aqui. Cadastre no painel do Worker, em
+# Settings → Variables and Secrets → Add → tipo "Secret".
+#
+# AUTH_SECRET            (obrigatório) assina sessões e links de download
+# ADMIN_BOOTSTRAP_TOKEN  (obrigatório) usado uma única vez para criar o admin
+# STRIPE_SECRET_KEY      (se PAYMENT_PROVIDER=stripe)
+# STRIPE_WEBHOOK_SECRET  (se PAYMENT_PROVIDER=stripe)
+# MP_ACCESS_TOKEN        (se PAYMENT_PROVIDER=mercadopago)
+# MP_WEBHOOK_SECRET      (se PAYMENT_PROVIDER=mercadopago)
+# ANTHROPIC_API_KEY      (opcional) resumo automático do pacote
+# RESEND_API_KEY         (opcional) e-mail com o link de download

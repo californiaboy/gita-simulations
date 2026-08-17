@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagamento confirmado — Gita Simulations</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="thanks">
+
+<div class="console-bar">
+  <span class="tag"><i class="dot"></i><span data-i18n="bar.status">Conexão segura</span></span>
+  <span class="hide-sm" id="status-text">Estação de distribuição</span>
+  <span class="spacer"></span>
+  <span class="hide-sm" data-build>BUILD 3</span>
+  <span class="clock hide-sm"></span>
+  <button type="button" class="bar-btn" id="sound-toggle" aria-pressed="false">♪ OFF</button>
+  <div class="lang-switch"></div>
+</div>
+
+<nav class="nav">
+  <a class="brand" href="/">Gita<span>·</span>Simulations</a>
+  <div class="links"><a href="/#catalog" data-i18n="product.back">Voltar ao catálogo</a></div>
+</nav>
+
+<main>
+  <section id="thanks"><p class="empty" data-i18n="loading">Carregando…</p></section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Gita Simulations</span>
+  <span id="site-version"></span>
+  <span class="spacer"></span>
+  <a href="mailto:gitasimulations@gmail.com">gitasimulations@gmail.com</a>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gita Simulations — software de simulação</title>
+<meta name="description" content="Solucionadores numéricos para engenharia, entregues em pacote .tar.gz. Compra por cartão de crédito e download imediato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="home">
+
+<div class="console-bar">
+  <span class="tag"><i class="dot"></i><span data-i18n="bar.status">Conexão segura</span></span>
+  <span class="hide-sm" id="status-text">Estação de distribuição</span>
+  <span class="spacer"></span>
+  <span class="hide-sm" data-build>BUILD 3</span>
+  <span class="clock hide-sm"></span>
+  <button type="button" class="bar-btn" id="sound-toggle" aria-pressed="false">♪ OFF</button>
+  <div class="lang-switch"></div>
+</div>
+
+<nav class="nav">
+  <a class="brand" href="/">Gita<span>·</span>Simulations</a>
+  <div class="links">
+    <a href="#catalog" data-i18n="nav.catalog">Catálogo</a>
+    <a href="#free" data-i18n="nav.free">Gratuitos</a>
+    <a href="#about" data-i18n="nav.about">A empresa</a>
+    <a href="#contact" data-i18n="nav.contact">Contato</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-setting="hero_kicker">Transmissão recebida</div>
+      <h1 data-setting="hero_title">Simulação de engenharia pronta para rodar hoje</h1>
+      <p class="lede" data-setting="hero_text">Solucionadores compilados, entregues em pacote .tar.gz com README, exemplos e verificação de integridade.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalog" data-i18n="hero.cta">Ver catálogo</a>
+        <a class="btn go" href="#free" data-i18n="hero.cta2">Baixar gratuitos</a>
+      </div>
+    </div>
+    <figure class="radar" data-reveal data-reveal-delay="120">
+      <span class="cross"></span>
+      <figcaption><span id="radar-count">0</span> · <span data-i18n="radar.caption">Programas disponíveis</span></figcaption>
+    </figure>
+  </section>
+
+  <div id="toolbar" class="toolbar-wrap"></div>
+
+  <section id="catalog" data-reveal>
+    <div class="section-head">
+      <h2 data-i18n="catalog.title">Catálogo</h2>
+      <span class="meta" id="catalog-count" data-i18n="catalog.meta">pagamento com cartão de crédito</span>
+    </div>
+    <div class="grid" id="catalog-grid"></div>
+  </section>
+
+  <section id="free" data-reveal>
+    <div class="section-head">
+      <h2 data-i18n="free.title">Programas gratuitos</h2>
+      <span class="meta" id="free-count" data-i18n="free.meta">download direto, sem cadastro</span>
+    </div>
+    <div class="grid" id="free-grid"></div>
+  </section>
+
+  <section id="about" data-reveal>
+    <div class="section-head"><h2 data-i18n="about.title">A empresa</h2></div>
+    <p class="lede" style="max-width:70ch" data-setting="about">A Gita Simulations desenvolve solucionadores numéricos para engenharia.</p>
+  </section>
+
+  <section id="contact" data-reveal>
+    <div class="section-head"><h2 data-i18n="contact.title">Contato</h2></div>
+    <p data-i18n="contact.text">Dúvidas sobre licença, suporte ou pedidos personalizados:</p>
+    <p><a class="btn" href="mailto:gitasimulations@gmail.com">gitasimulations@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Gita Simulations</span>
+  <span id="site-version"></span>
+  <span class="spacer"></span>
+  <a href="mailto:gitasimulations@gmail.com">gitasimulations@gmail.com</a>
+  <a href="/admin.html">Admin</a>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
